@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # DocuTrust-Premium
 
 **Enterprise-Grade Intelligent Document Analysis Platform using Advanced RAG**
@@ -943,3 +944,114 @@ Major Project
 Institution
 
 Sri Venkateswara College Of Engineering & Technology (Autonomous), Chittoor, AP
+=======
+\# DocuTrust-Premium
+
+
+
+\*\*Intelligent Document Analysis with Advanced RAG Technology\*\*
+
+
+
+DocuTrust-Premium is a cutting-edge platform for intelligent document analysis and research, powered by Retrieval-Augmented Generation (RAG) technology. It provides precise answers, deep insights, and comprehensive analysis from your documents in seconds.
+
+
+
+\## 🚀 Features
+
+
+
+\- \*\*Multi-Format Support\*\*: Process PDFs, Word documents, Excel files, PowerPoint presentations, and more
+
+\- \*\*Advanced RAG Pipeline\*\*: State-of-the-art retrieval and generation with relevance grading
+
+\- \*\*Real-Time Processing\*\*: Instant responses with progress tracking for large documents
+
+\- \*\*Enterprise Security\*\*: End-to-end encryption and secure document storage
+
+\- \*\*Analytics Dashboard\*\*: Comprehensive metrics and performance insights
+
+\- \*\*WebSocket Support\*\*: Real-time communication for interactive querying
+
+
+
+\## 📋 Supported File Formats
+
+
+
+\- PDF (.pdf)
+
+\- Word (.docx)
+
+\- Text (.txt, .md)
+
+\- Excel (.csv, .xlsx)
+
+\- PowerPoint (.pptx)
+
+\- HTML (.html)
+
+\- JSON (.json)
+
+\- XML (.xml)
+
+
+
+\## 🛠️ Tech Stack
+
+
+
+\### Backend
+
+\- Flask (Python web framework)
+
+\- Flask-SocketIO (WebSocket support)
+
+\- OpenAI API (GPT-4 for generation)
+
+\- ChromaDB (Vector database)
+
+\- SQLAlchemy (ORM)
+
+\- Various document processing libraries
+
+
+
+\### Frontend
+
+\- HTML5 / CSS3 / JavaScript
+
+\- Three.js (3D visualizations)
+
+\- Socket.IO (Real-time communication)
+
+\- Modern CSS with animations
+
+
+
+\## 📦 Installation
+
+
+
+\### Prerequisites
+
+\- Python 3.9+
+
+\- Node.js (for frontend development)
+
+\- OpenAI API key
+
+
+
+\### Quick Start
+
+
+
+1\. \*\*Clone the repository\*\*
+bash
+
+git clone https://github.com/yourusername/DocuTrust-Premium.git
+
+cd DocuTrust-Premium
+
+80f2874 (Initial commit - DocuTrust Premium project)

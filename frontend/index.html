@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuTrust-Premium - Intelligent Document Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
+                        <rect x="2" y="2" width="28" height="28" rx="8" fill="#0066FF"/>
+                        <path d="M9 16L14 21L23 11" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="logo-text">DocuTrust</span>
+                <span class="premium-badge">PREMIUM</span>
+            </div>
+            <div class="nav-links">
+                <a href="#hero" class="active">Home</a>
+                <a href="workspace.html">Workspace</a>
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-primary nav-btn" onclick="window.location.href='workspace.html'">
+                    <i class="fas fa-rocket"></i> Launch App
+                </button>
+            </div>
+            <div class="nav-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">✦</span>
+                    Next-Gen RAG Technology
+                    <span class="badge-pulse"></span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="gradient-text">Intelligent</span> Document<br>
+                    Analysis &amp; <span class="gradient-text">Research</span>
+                </h1>
+                <p class="hero-description">
+                    Transform how you interact with documents using advanced RAG (Retrieval-Augmented Generation) 
+                    technology. Get precise answers, deep insights, and comprehensive analysis in seconds.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn-primary btn-large" onclick="window.location.href='workspace.html'">
+                        <i class="fas fa-rocket"></i> Get Started Free
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn-secondary btn-large" id="watch-demo-btn">
+                        <i class="fas fa-play-circle"></i> Watch Demo
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">99.7%</span>
+                        <span class="stat-label">Accuracy Rate</span>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" style="width:99.7%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">File Formats</span>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" style="width:85%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">10k+</span>
+                        <span class="stat-label">Documents Processed</span>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" style="width:92%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Trust Badges -->
+                <div class="trust-badges">
+                    <span><i class="fas fa-check-circle"></i> GDPR Compliant</span>
+                    <span><i class="fas fa-check-circle"></i> 24/7 Support</span>
+                    <span><i class="fas fa-check-circle"></i> Enterprise Grade</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-3d-container" id="hero-3d-container">
+                    <!-- 3D Canvas will be rendered here -->
+                </div>
+                <!-- Floating elements -->
+                <div class="floating-element el-1">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <div class="floating-element el-2">
+                    <i class="fas fa-file-word"></i>
+                </div>
+                <div class="floating-element el-3">
+                    <i class="fas fa-file-excel"></i>
+                </div>
+                <div class="floating-element el-4">
+                    <i class="fas fa-robot"></i>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 50 L60 45 L120 55 L180 40 L240 50 L300 35 L360 45 L420 30 L480 40 L540 25 L600 35 L660 20 L720 30 L780 15 L840 25 L900 10 L960 20 L1020 15 L1080 25 L1140 10 L1200 20 L1260 15 L1320 25 L1380 30 L1440 35 L1440 100 L0 100 Z" fill="rgba(255,255,255,0.1)"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">FEATURES</span>
+                <h2>Everything You Need for<br>Intelligent Document Analysis</h2>
+                <p class="section-subtitle">Powered by cutting-edge RAG technology with enterprise-grade security</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">📄</div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <h3>Multi-Format Support</h3>
+                    <p>Process PDFs, Word docs, Excel sheets, PowerPoint presentations, and more with seamless integration.</p>
+                    <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">🧠</div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <h3>Advanced RAG Pipeline</h3>
+                    <p>State-of-the-art retrieval and generation with relevance grading, hallucination detection, and verification.</p>
+                    <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <h3>Real-Time Processing</h3>
+                    <p>Get instant responses with real-time updates and progress tracking for large document processing.</p>
+                    <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">🔒</div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <h3>Enterprise Security</h3>
+                    <p>End-to-end encryption, secure document storage, and compliance with enterprise security standards.</p>
+                    <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <h3>Precise Answers</h3>
+                    <p>Intelligent query rewriting and multi-stage retrieval ensure you get the most relevant answers every time.</p>
+                    <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <h3>Analytics Dashboard</h3>
+                    <p>Comprehensive analytics with document processing metrics, query history, and performance insights.</p>
+                    <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">PRICING</span>
+                <h2>Choose Your Plan</h2>
+                <p class="section-subtitle">Start free and upgrade as you grow</p>
+            </div>
+            <div class="pricing-grid">
+                <!-- Starter Plan -->
+                <div class="pricing-card">
+                    <div class="pricing-badge">Free</div>
+                    <h3>Starter</h3>
+                    <div class="pricing-price">
+                        <span class="price">$0</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 5 documents/month</li>
+                        <li><i class="fas fa-check"></i> 100 queries/month</li>
+                        <li><i class="fas fa-check"></i> Basic RAG pipeline</li>
+                        <li><i class="fas fa-check"></i> 5 file formats</li>
+                        <li><i class="fas fa-times"></i> Advanced analytics</li>
+                        <li><i class="fas fa-times"></i> Priority support</li>
+                    </ul>
+                    <button class="btn-secondary pricing-btn" onclick="window.location.href='workspace.html'">
+                        <i class="fas fa-rocket"></i> Get Started
+                    </button>
+                </div>
+
+                <!-- Pro Plan (Popular) -->
+                <div class="pricing-card popular">
+                    <div class="pricing-badge">Popular</div>
+                    <h3>Pro</h3>
+                    <div class="pricing-price">
+                        <span class="price">$29</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited documents</li>
+                        <li><i class="fas fa-check"></i> Unlimited queries</li>
+                        <li><i class="fas fa-check"></i> Advanced RAG pipeline</li>
+                        <li><i class="fas fa-check"></i> 50+ file formats</li>
+                        <li><i class="fas fa-check"></i> Advanced analytics</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                    </ul>
+                    <button class="btn-primary pricing-btn" onclick="window.location.href='workspace.html'">
+                        <i class="fas fa-rocket"></i> Start Free Trial
+                    </button>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="pricing-card">
+                    <div class="pricing-badge">Enterprise</div>
+                    <h3>Business</h3>
+                    <div class="pricing-price">
+                        <span class="price">$99</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Everything in Pro</li>
+                        <li><i class="fas fa-check"></i> Custom integrations</li>
+                        <li><i class="fas fa-check"></i> Dedicated support</li>
+                        <li><i class="fas fa-check"></i> Custom models</li>
+                        <li><i class="fas fa-check"></i> API access</li>
+                        <li><i class="fas fa-check"></i> SLA guarantee</li>
+                    </ul>
+                    <button class="btn-secondary pricing-btn" onclick="showContactSales()">
+                        <i class="fas fa-envelope"></i> Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+                            <rect x="2" y="2" width="28" height="28" rx="8" fill="#0066FF"/>
+                            <path d="M9 16L14 21L23 11" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>DocuTrust</span>
+                    </div>
+                    <p>Intelligent document analysis powered by advanced RAG technology.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Product</h4>
+                        <a href="#features">Features</a>
+                        <a href="#pricing">Pricing</a>
+                        <a href="#">API</a>
+                        <a href="#">Documentation</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <a href="#">About</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <a href="#">Help Center</a>
+                        <a href="#">Community</a>
+                        <a href="#">Status</a>
+                        <a href="#">Security</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2024 DocuTrust-Premium. All rights reserved.</span>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Demo Modal -->
+    <div class="modal" id="demo-modal">
+        <div class="modal-content glass-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-play-circle"></i> Demo Video</h2>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="demo-video-container">
+                    <!-- Video Player -->
+                    <div class="demo-video-player">
+                        <div class="video-wrapper">
+                            <video id="demo-video" controls>
+                                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                <source src="https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+
+                    <!-- Video Info -->
+                    <div class="video-info">
+                        <h3>🎯 How DocuTrust-Premium Works</h3>
+                        <p>Watch this quick demo to see how you can transform your document analysis workflow</p>
+                    </div>
+
+                    <!-- Demo Steps -->
+                    <div class="demo-steps">
+                        <div class="demo-step">
+                            <span class="step-number">1</span>
+                            <span class="step-text">Upload Documents</span>
+                        </div>
+                        <div class="demo-step">
+                            <span class="step-number">2</span>
+                            <span class="step-text">AI Processing</span>
+                        </div>
+                        <div class="demo-step">
+                            <span class="step-number">3</span>
+                            <span class="step-text">Get Answers</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="demo-actions">
+                        <button class="btn-primary" id="start-exploring-btn">
+                            <i class="fas fa-rocket"></i> Start Exploring
+                        </button>
+                        <button class="btn-secondary" onclick="closeDemoModal()">
+                            <i class="fas fa-times"></i> Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="3d/particles.js"></script>
+    <script src="3d/hero-scene.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
