@@ -2,36 +2,16 @@
 RAG agents for research, answer generation, and verification
 """
 import logging
-import os
 from typing import List, Dict, Any
-from groq import Groq
 from ..config import Config
 
 logger = logging.getLogger(__name__)
-
-# Initialize Groq client
-groq_client = Groq(api_key=os.environ.get("OPENAI_API_KEY"))
 
 class BaseAgent:
     """Base agent class"""
     
     def __init__(self):
-        self.client = groq_client
         self.model = Config.OPENAI_MODEL
-    
-    def _call_api(self, messages: List[Dict], temperature: float = 0.3) -> str:
-        """Call Groq API"""
-        try:
-            response = self.client.chat.completions.create(
-                model=self.model,
-                messages=messages,
-                temperature=temperature,
-                max_tokens=500
-            )
-            return response.choices[0].message.content
-        except Exception as e:
-            logger.error(f"API call failed: {e}")
-            return ""
 
 class ResearchAgent(BaseAgent):
     """Agent responsible for researching and synthesizing information"""
@@ -44,38 +24,25 @@ class ResearchAgent(BaseAgent):
                 'key_points': ['No information found.'],
                 'relevant_count': 0
             }
-            
-        context_text = "\n\n".join([
-            f"Context {i+1}: {ctx['document'][:500]}"
-            for i, ctx in enumerate(contexts[:5])
-        ])
         
-        prompt = f"""
-        You are a research agent. Analyze the provided contexts and extract key information relevant to the query.
+        # Extract key points from contexts
+        key_points = []
+        full_synthesis = []
         
-        Query: {query}
+        for i, ctx in enumerate(contexts[:5]):
+            doc = ctx.get('document', '')
+            if doc:
+                # Take first 300 characters as a summary
+                summary = doc[:300] + '...' if len(doc) > 300 else doc
+                key_points.append(f"Source {i+1}: {summary}")
+                full_synthesis.append(doc)
         
-        {context_text}
-        
-        Provide a research synthesis that:
-        1. Identifies key facts and information
-        2. Notes any contradictions or gaps
-        3. Highlights the most relevant information for answering the query
-        
-        Research Synthesis:
-        """
-        
-        research = self._call_api([
-            {"role": "system", "content": "You are a research agent that synthesizes information."},
-            {"role": "user", "content": prompt}
-        ])
-        
-        # Extract key points
-        points = [p.strip() for p in research.split('\n') if p.strip() and p.strip()[0] in '0123456789•-']
+        # Combine all text for synthesis
+        synthesis = "\n\n".join(full_synthesis) if full_synthesis else 'No information found.'
         
         return {
-            'synthesis': research,
-            'key_points': points if points else [research],
+            'synthesis': synthesis[:1000] + '...' if len(synthesis) > 1000 else synthesis,
+            'key_points': key_points,
             'relevant_count': len(contexts)
         }
 
@@ -87,32 +54,36 @@ class AnswerAgent(BaseAgent):
         if not contexts:
             return "I don't have enough information to answer this question. Please upload relevant documents."
         
-        context_text = "\n\n".join([
-            f"Source {i+1}: {ctx['document']}"
-            for i, ctx in enumerate(contexts[:5])
-        ])
+        # Combine context information
+        context_texts = []
+        for i, ctx in enumerate(contexts[:5]):
+            doc = ctx.get('document', '')
+            if doc:
+                # Clean and truncate context
+                clean_doc = doc.replace('\n', ' ').strip()
+                if len(clean_doc) > 500:
+                    clean_doc = clean_doc[:500] + '...'
+                context_texts.append(f"Source {i+1}: {clean_doc}")
         
-        prompt = f"""
-        You are a knowledgeable assistant. Answer the user's question based on the provided contexts.
+        if not context_texts:
+            return "No relevant information found in the documents."
         
-        Query: {query}
+        # Create a structured answer
+        answer_parts = []
+        answer_parts.append(f"Based on the available information regarding '{query}':\n")
         
-        Context:
-        {context_text}
+        for text in context_texts:
+            answer_parts.append(f"• {text}")
         
-        Instructions:
-        1. Use ONLY information from the provided contexts
-        2. If the answer is not in the contexts, clearly state that
-        3. Cite the specific source numbers you're using
-        4. Provide a comprehensive and accurate answer
+        # Add a summary
+        if contexts:
+            all_text = " ".join([ctx.get('document', '') for ctx in contexts[:3]])
+            words = all_text.split()
+            if words:
+                summary = " ".join(words[:50])
+                answer_parts.append(f"\nSummary: {summary}...")
         
-        Answer:
-        """
-        
-        return self._call_api([
-            {"role": "system", "content": "You are a helpful assistant that answers questions based on provided context."},
-            {"role": "user", "content": prompt}
-        ])
+        return "\n".join(answer_parts)
 
 class VerificationAgent(BaseAgent):
     """Agent responsible for verifying answers"""
@@ -126,54 +97,47 @@ class VerificationAgent(BaseAgent):
                 'feedback': 'No context available for verification'
             }
         
-        context_text = "\n\n".join([
-            f"Source {i+1}: {ctx['document']}"
-            for i, ctx in enumerate(contexts[:3])
-        ])
+        # Combine context text
+        context_text = " ".join([ctx.get('document', '') for ctx in contexts[:3]])
         
-        prompt = f"""
-        You are a verification agent. Verify if the answer is supported by the provided contexts.
+        if not context_text or not answer:
+            return {
+                'verified': False,
+                'confidence': 20,
+                'feedback': 'Unable to verify answer due to missing data'
+            }
         
-        Answer: {answer}
+        # Check if answer content appears in context
+        answer_words = set(answer.lower().split())
+        context_words = set(context_text.lower().split())
         
-        Context:
-        {context_text}
+        if not answer_words:
+            return {
+                'verified': False,
+                'confidence': 0,
+                'feedback': 'Answer is empty'
+            }
         
-        Provide:
-        1. Verification status (supported/partially_supported/unsupported)
-        2. Confidence score (0-100)
-        3. Specific feedback about what is and isn't supported
+        # Calculate overlap percentage
+        overlap = len(answer_words.intersection(context_words))
+        confidence = min(int((overlap / len(answer_words)) * 100), 100)
         
-        Format your response as:
-        Status: [supported/partially_supported/unsupported]
-        Confidence: [score]
-        Feedback: [your feedback]
-        """
-        
-        verification = self._call_api([
-            {"role": "system", "content": "You are a verification agent that checks fact accuracy."},
-            {"role": "user", "content": prompt}
-        ])
-        
-        # Parse verification result
-        lines = verification.strip().split('\n')
-        status = "unsupported"
-        confidence = 0
-        feedback = verification
-        
-        for line in lines:
-            if 'Status:' in line:
-                status = line.split('Status:')[1].strip().lower()
-            elif 'Confidence:' in line:
-                try:
-                    confidence = int(''.join(filter(str.isdigit, line.split('Confidence:')[1])))
-                except:
-                    confidence = 50
-            elif 'Feedback:' in line:
-                feedback = line.split('Feedback:')[1].strip()
+        # Determine verification status
+        if confidence >= 70:
+            status = 'supported'
+            feedback = 'Answer is well supported by the context'
+        elif confidence >= 40:
+            status = 'partially_supported'
+            feedback = 'Answer is partially supported by the context'
+        elif confidence >= 20:
+            status = 'partially_supported'
+            feedback = 'Answer has limited support from the context'
+        else:
+            status = 'unsupported'
+            feedback = 'Answer is not supported by the context'
         
         return {
-            'verified': status in ['supported', 'partially_supported'],
+            'verified': confidence >= 50,
             'status': status,
             'confidence': confidence,
             'feedback': feedback
